@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXON AI | Quyosh Paneli Yordamchisi</title>
+    <meta name="description" content="LUXON AI yordamchisi - quyosh panellari haqida har qanday savolingizga javob beramiz.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --bg-dark: #0D1117;
+            --bg-light-dark: #161B22;
+            --border-color: #30363D;
+            --text-primary: #E6EDF3;
+            --text-secondary: #8B949E;
+            --accent-blue: #38BDF8;
+            --accent-blue-hover: #7DD3FC;
+            --accent-purple: #4F46E5;
+            --font-family: 'Manrope', sans-serif;
+            --shadow: 0px 8px 24px rgba(0, 0, 0, 0.3);
+            --user-bubble: linear-gradient(135deg, #38BDF8, #4F46E5);
+            --ai-bubble: #161B22;
+        }
+        body.light-mode {
+            --bg-dark: #F3F4F6;
+            --bg-light-dark: #FFFFFF;
+            --border-color: #E5E7EB;
+            --text-primary: #111827;
+            --text-secondary: #6B7281;
+            --accent-blue: #2563EB;
+            --accent-blue-hover: #3B82F6;
+            --shadow: 0px 8px 24px rgba(37, 99, 235, 0.1);
+            --ai-bubble: #FFFFFF;
+        }
+
+        /* ===== RESET ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        html { overflow: hidden; }
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow: hidden;
+        }
+
+        /* ===== AURORA BACKGROUND ===== */
+        .aurora-background {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        body.light-mode .aurora-background { display: none; }
+        .aurora-dot {
+            position: absolute; left: 50%; top: 50%;
+            width: 150vw; height: 150vw;
+            border-radius: 50%; opacity: 0.08;
+            animation: moveAurora 80s linear infinite;
+        }
+        .aurora-dot:nth-child(1) { background: radial-gradient(circle, #38BDF8, transparent 50%); animation-duration: 60s; }
+        .aurora-dot:nth-child(2) { background: radial-gradient(circle, #4F46E5, transparent 50%); animation-duration: 70s; animation-direction: reverse; }
+        @keyframes moveAurora {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* ===== HEADER ===== */
+        .chat-header {
+            background: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+            flex-shrink: 0;
+        }
+        body.light-mode .chat-header { background: rgba(243, 244, 246, 0.8); }
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.2s;
+            padding: 6px 0;
+        }
+        .back-btn:hover { color: var(--accent-blue); }
+        .ai-header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .ai-avatar-header {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #38BDF8, #4F46E5);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; color: white;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+            flex-shrink: 0;
+        }
+        .ai-header-info h1 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .ai-header-info .status {
+            font-size: 0.78rem;
+            color: #22c55e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .status-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 6px #22c55e;
+            animation: pulse-green 2s infinite;
+        }
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .header-right-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .icon-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .icon-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+        /* ===== MAIN CHAT AREA ===== */
+        .chat-wrapper {
+            flex: 1 1 0;
+            display: flex;
+            flex-direction: column;
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 16px;
+            min-height: 0;
+            overflow: hidden;
+        }
+        .messages-area {
+            flex: 1 1 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 24px 0 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-behavior: smooth;
+            min-height: 0;
+        }
+        .messages-area::-webkit-scrollbar { width: 4px; }
+        .messages-area::-webkit-scrollbar-track { background: transparent; }
+        .messages-area::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+
+        /* ===== WELCOME SCREEN ===== */
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            gap: 28px;
+            flex: 1;
+        }
+        .welcome-icon {
+            width: 90px; height: 90px;
+            background: linear-gradient(135deg, #38BDF8, #4F46E5);
+            border-radius: 28px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; color: white;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .welcome-screen h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38BDF8, #4F46E5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .welcome-screen p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-width: 600px;
+        }
+        .quick-btn {
+            background: var(--bg-light-dark);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-family: var(--font-family);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-align: left;
+        }
+        .quick-btn:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+        }
+
+        /* ===== CHAT BUBBLES ===== */
+        .message {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message.user-message { flex-direction: row-reverse; }
+        .msg-avatar {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .msg-avatar.ai { background: linear-gradient(135deg, #38BDF8, #4F46E5); color: white; }
+        .msg-avatar.user { background: var(--border-color); color: var(--text-primary); }
+        .bubble {
+            max-width: 72%;
+            padding: 14px 18px;
+            border-radius: 16px;
+            line-height: 1.65;
+            font-size: 0.95rem;
+        }
+        .user-message .bubble {
+            background: var(--user-bubble);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .ai-message .bubble {
+            background: var(--ai-bubble);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-bottom-left-radius: 4px;
+        }
+        .bubble p { margin-bottom: 8px; }
+        .bubble p:last-child { margin-bottom: 0; }
+        .bubble ul { padding-left: 18px; }
+        .bubble li { margin-bottom: 5px; }
+        .bubble strong { color: var(--accent-blue); }
+        .user-message .bubble strong { color: #bfecff; }
+
+        /* Typing indicator */
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            padding: 14px 18px;
+        }
+        .typing-indicator span {
+            width: 8px; height: 8px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            animation: typing-bounce 1.2s infinite ease-in-out;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing-bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ===== INPUT AREA ===== */
+        .input-area {
+            padding: 16px 0 20px;
+            border-top: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+        .input-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            background: var(--bg-light-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 8px 8px 8px 18px;
+            transition: border-color 0.3s;
+        }
+        .input-row:focus-within { border-color: var(--accent-blue); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1); }
+        #chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            resize: none;
+            min-height: 24px;
+            max-height: 150px;
+            line-height: 1.5;
+            padding: 8px 0;
+        }
+        #chat-input::placeholder { color: var(--text-secondary); }
+        #send-btn {
+            width: 44px; height: 44px;
+            background: linear-gradient(135deg, #38BDF8, #4F46E5);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.25s ease;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.3);
+        }
+        #send-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+        #send-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .input-hint {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .chat-header { padding: 12px 16px; }
+            .bubble { max-width: 88%; }
+            .welcome-screen h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="aurora-background">
+        <div class="aurora-dot"></div>
+        <div class="aurora-dot"></div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="chat-header">
+        <div class="chat-header-left">
+            <a href="/" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                <span>Orqaga</span>
+            </a>
+            <div style="width:1px; height:24px; background:var(--border-color);"></div>
+            <div class="ai-header-brand">
+                <div class="ai-avatar-header"><i class="fas fa-robot"></i></div>
+                <div class="ai-header-info">
+                    <h1>LUXON AI Yordamchi</h1>
+                    <div class="status"><div class="status-dot"></div> Faol</div>
+                </div>
+            </div>
+        </div>
+        <div class="header-right-actions">
+            <button class="icon-btn" id="clear-btn" title="Suhbatni tozalash">
+                <i class="fas fa-trash-alt"></i>
+            </button>
+            <button class="icon-btn" id="theme-toggle-chat" title="Rejimni o'zgartirish">
+                <i class="fas fa-moon icon-moon"></i>
+                <i class="fas fa-sun icon-sun" style="display:none;"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <div class="chat-wrapper">
+        <div class="messages-area" id="messages-area">
+            <!-- Welcome screen -->
+            <div class="welcome-screen" id="welcome-screen">
+                <div class="welcome-icon"><i class="fas fa-solar-panel"></i></div>
+                <h2>LUXON AI Yordamchisi</h2>
+                <p>Quyosh panellari, inverterlar, narxlar, montaj va energiya tejash bo'yicha har qanday savolingizga javob beraman!</p>
+                <div class="quick-questions">
+                    <button class="quick-btn" onclick="sendQuick(this)">☀️ Quyosh paneli nima?</button>
+                    <button class="quick-btn" onclick="sendQuick(this)">💰 Panel narxi qancha?</button>
+                    <button class="quick-btn" onclick="sendQuick(this)">⚡ 1 kVt panel qancha elektr beradi?</button>
+                    <button class="quick-btn" onclick="sendQuick(this)">🏠 Uy uchun qancha panel kerak?</button>
+                    <button class="quick-btn roof-calc-btn" onclick="showRoofCalc()">📐 Tom maydoni bo'yicha hisoblash</button>
+                    <button class="quick-btn" onclick="sendQuick(this)">🔧 Montaj qancha vaqt oladi?</button>
+                    <button class="quick-btn" onclick="sendQuick(this)">📅 Kafolat muddati qancha?</button>
+                    <button class="quick-btn" onclick="sendQuick(this)">🔋 Quyosh paneli qish oylarida ishlaydi?</button>
+                    <button class="quick-btn" onclick="sendQuick(this)">📊 Sarmoya qachon qoplanadi?</button>
+                </div>
+
+                <!-- TOM MAYDONI KALKULYATOR MODAL -->
+                <div id="roof-calc-modal" style="display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.6); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:20px;">
+                    <div style="background:var(--bg-light-dark); border:1px solid var(--border-color); border-radius:20px; padding:32px; max-width:420px; width:100%; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.5);">
+                        <button onclick="closeRoofCalc()" style="position:absolute;top:16px;right:16px;background:none;border:none;color:var(--text-secondary);font-size:1.3rem;cursor:pointer;"><i class="fas fa-times"></i></button>
+                        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+                            <div style="width:48px;height:48px;background:linear-gradient(135deg,#38BDF8,#4F46E5);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:white;">📐</div>
+                            <div>
+                                <h3 style="font-size:1.1rem;font-weight:700;color:var(--text-primary);">Tom Maydoni Kalkulyatori</h3>
+                                <p style="font-size:0.8rem;color:var(--text-secondary);">Tomingiz uchun optimal panel soni</p>
+                            </div>
+                        </div>
+                        <div style="margin-bottom:16px;">
+                            <label style="display:block;font-size:0.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Tom maydoni (m²)</label>
+                            <input type="number" id="roof-area-input" placeholder="Masalan: 80" min="1" max="10000"
+                                style="width:100%;padding:14px;background:var(--bg-dark);border:1px solid var(--border-color);border-radius:10px;color:var(--text-primary);font-size:1rem;font-family:var(--font-family);outline:none;transition:border-color 0.3s;"
+                                oninput="calcRoof()">
+                        </div>
+                        <div style="margin-bottom:16px;">
+                            <label style="display:block;font-size:0.85rem;font-weight:600;color:var(--text-secondary);margin-bottom:8px;">Foydalanish foizi (%)</label>
+                            <div style="display:flex;gap:8px;">
+                                <button class="roof-pct-btn active" onclick="setRoofPct(this, 50)" style="flex:1;padding:10px;background:var(--bg-dark);border:1px solid var(--accent-blue);border-radius:8px;color:var(--accent-blue);font-weight:700;font-size:0.85rem;cursor:pointer;font-family:var(--font-family);">50% (Oddiy)</button>
+                                <button class="roof-pct-btn" onclick="setRoofPct(this, 65)" style="flex:1;padding:10px;background:var(--bg-dark);border:1px solid var(--border-color);border-radius:8px;color:var(--text-secondary);font-weight:600;font-size:0.85rem;cursor:pointer;font-family:var(--font-family);">65% (Yaxshi)</button>
+                                <button class="roof-pct-btn" onclick="setRoofPct(this, 80)" style="flex:1;padding:10px;background:var(--bg-dark);border:1px solid var(--border-color);border-radius:8px;color:var(--text-secondary);font-weight:600;font-size:0.85rem;cursor:pointer;font-family:var(--font-family);">80% (Ideal)</button>
+                            </div>
+                        </div>
+                        <div id="roof-result" style="background:var(--bg-dark);border-radius:14px;padding:20px;margin-bottom:20px;display:none;">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                                <div style="text-align:center;padding:12px;background:var(--bg-light-dark);border-radius:10px;border:1px solid var(--border-color);">
+                                    <div id="res-panels" style="font-size:1.8rem;font-weight:800;color:var(--accent-blue);">–</div>
+                                    <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">Panel soni</div>
+                                </div>
+                                <div style="text-align:center;padding:12px;background:var(--bg-light-dark);border-radius:10px;border:1px solid var(--border-color);">
+                                    <div id="res-kwp" style="font-size:1.8rem;font-weight:800;color:#22c55e;">–</div>
+                                    <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">kVt quvvat</div>
+                                </div>
+                                <div style="text-align:center;padding:12px;background:var(--bg-light-dark);border-radius:10px;border:1px solid var(--border-color);">
+                                    <div id="res-kwh" style="font-size:1.4rem;font-weight:800;color:#f59e0b;">–</div>
+                                    <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">kVt·soat/oy</div>
+                                </div>
+                                <div style="text-align:center;padding:12px;background:var(--bg-light-dark);border-radius:10px;border:1px solid var(--border-color);">
+                                    <div id="res-saving" style="font-size:1.1rem;font-weight:800;color:#a78bfa;">–</div>
+                                    <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:4px;">Oylik tejash</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="sendRoofResult()" id="roof-send-btn" disabled
+                            style="width:100%;padding:14px;background:linear-gradient(135deg,#38BDF8,#4F46E5);border:none;border-radius:12px;color:white;font-weight:700;font-size:1rem;cursor:pointer;font-family:var(--font-family);transition:all 0.3s;opacity:0.5;">
+                            <i class="fas fa-paper-plane"></i> Natijani chatga yuborish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="input-area">
+            <div class="input-row">
+                <textarea id="chat-input" placeholder="Savolingizni yozing..." rows="1"></textarea>
+                <button id="send-btn" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="input-hint">Enter — yuborish &nbsp;|&nbsp; Shift+Enter — yangi qator</div>
+        </div>
+    </div>
+
+    <script>
+        // ===== THEME =====
+        const themeBtn = document.getElementById('theme-toggle-chat');
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') applyLight();
+
+        themeBtn.addEventListener('click', () => {
+            if (document.body.classList.contains('light-mode')) {
+                document.body.classList.remove('light-mode');
+                localStorage.setItem('theme', 'dark');
+                themeBtn.querySelector('.icon-moon').style.display = '';
+                themeBtn.querySelector('.icon-sun').style.display = 'none';
+            } else {
+                applyLight();
+            }
+        });
+        function applyLight() {
+            document.body.classList.add('light-mode');
+            localStorage.setItem('theme', 'light');
+            themeBtn.querySelector('.icon-moon').style.display = 'none';
+            themeBtn.querySelector('.icon-sun').style.display = '';
+        }
+
+        // ===== AUTO-RESIZE TEXTAREA =====
+        const input = document.getElementById('chat-input');
+        input.addEventListener('input', () => {
+            input.style.height = 'auto';
+            input.style.height = Math.min(input.scrollHeight, 150) + 'px';
+        });
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // ===== CLEAR =====
+        document.getElementById('clear-btn').addEventListener('click', () => {
+            const area = document.getElementById('messages-area');
+            area.innerHTML = '';
+            area.appendChild(welcomeScreenEl);
+            welcomeScreenEl.style.display = 'flex';
+        });
+        const welcomeScreenEl = document.getElementById('welcome-screen');
+
+        // ===== QUICK QUESTIONS =====
+        function sendQuick(btn) {
+            const text = btn.textContent.replace(/^[^\u0000-\u007F]+\s*/, '').trim();
+            input.value = text;
+            sendMessage();
+        }
+
+        // ===== ROOF CALCULATOR =====
+        let roofPct = 50;
+        let roofCalcData = null;
+
+        function showRoofCalc() {
+            const modal = document.getElementById('roof-calc-modal');
+            modal.style.display = 'flex';
+            document.getElementById('roof-area-input').focus();
+        }
+        function closeRoofCalc() {
+            document.getElementById('roof-calc-modal').style.display = 'none';
+        }
+        // Close modal on backdrop click
+        document.getElementById('roof-calc-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeRoofCalc();
+        });
+        function setRoofPct(btn, val) {
+            roofPct = val;
+            document.querySelectorAll('.roof-pct-btn').forEach(b => {
+                b.style.borderColor = 'var(--border-color)';
+                b.style.color = 'var(--text-secondary)';
+            });
+            btn.style.borderColor = 'var(--accent-blue)';
+            btn.style.color = 'var(--accent-blue)';
+            calcRoof();
+        }
+        function calcRoof() {
+            const area = parseFloat(document.getElementById('roof-area-input').value);
+            const result = document.getElementById('roof-result');
+            const sendBtn = document.getElementById('roof-send-btn');
+            if (!area || area <= 0) {
+                result.style.display = 'none';
+                sendBtn.disabled = true;
+                sendBtn.style.opacity = '0.5';
+                roofCalcData = null;
+                return;
+            }
+            const usableArea = area * (roofPct / 100);
+            const panelArea = 2.0; // 1 panel ~2m² (2m x 1m)
+            const panels = Math.floor(usableArea / panelArea);
+            const kwp = +(panels * 0.45).toFixed(1); // 1 panel ~450Wp
+            const kwhMonth = Math.round(kwp * 130); // ~130 kWh/kWp/mo in UZ
+            const savingUZS = Math.round(kwhMonth * 900); // ~900 so'm/kWh
+            document.getElementById('res-panels').textContent = panels;
+            document.getElementById('res-kwp').textContent = kwp + ' kVt';
+            document.getElementById('res-kwh').textContent = kwhMonth;
+            document.getElementById('res-saving').textContent = (savingUZS/1000).toFixed(0) + ' ming so\'m';
+            result.style.display = 'block';
+            sendBtn.disabled = false;
+            sendBtn.style.opacity = '1';
+            roofCalcData = { area, panels, kwp, kwhMonth, savingUZS, pct: roofPct };
+        }
+        function sendRoofResult() {
+            if (!roofCalcData) return;
+            const d = roofCalcData;
+            const msg = `Mening tomim ${d.area} m² (foydalanish ${d.pct}%), qancha panel sig'adi?`;
+            closeRoofCalc();
+            welcomeScreenEl.style.display = 'none';
+            addBubble(msg, 'user');
+            // Construct a rich AI response directly
+            const reply = `**Tom Maydoni Hisobi: ${d.area} m²** 📐\n\n` +
+                `Foydalaniladigan maydon (${d.pct}%): **${(d.area * d.pct / 100).toFixed(0)} m²**\n\n` +
+                `**Natijalar:**\n` +
+                `• Panel soni: **${d.panels} ta** panel\n` +
+                `• Umumiy quvvat: **${d.kwp} kVt** (${(d.kwp * 1000).toFixed(0)} Vt)\n` +
+                `• Oylik ishlab chiqarish: **${d.kwhMonth} kVt·soat**\n` +
+                `• Taxminiy oylik tejash: **${(d.savingUZS/1000).toFixed(0)}  ming so'm**\n\n` +
+                `**Eslatma:** Har bir standart panel taxminan **2 m²** joy egallaydi va **450 Vt** quvvat beradi.\n\n` +
+                `📞 Aniq narx va loyiha uchun bizga murojaat qiling: **+998 (71) 200-00-00**`;
+            setTimeout(() => addBubble(reply, 'ai'), 400);
+        }
+
+        // ===== SEND MESSAGE =====
+        let isWaiting = false;
+
+        async function sendMessage() {
+            if (isWaiting) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Hide welcome
+            welcomeScreenEl.style.display = 'none';
+
+            // Add user message
+            addBubble(text, 'user');
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Add typing indicator
+            const typingId = addTyping();
+            isWaiting = true;
+            document.getElementById('send-btn').disabled = true;
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: text })
+                });
+                const data = await res.json();
+                removeTyping(typingId);
+                addBubble(data.reply, 'ai');
+            } catch (e) {
+                removeTyping(typingId);
+                addBubble('Uzr, xatolik yuz berdi. Iltimos qayta urinib ko\'ring.', 'ai');
+            } finally {
+                isWaiting = false;
+                document.getElementById('send-btn').disabled = false;
+                input.focus();
+            }
+        }
+
+        function addBubble(text, who) {
+            const area = document.getElementById('messages-area');
+            const div = document.createElement('div');
+            div.className = `message ${who}-message`;
+            const icon = who === 'ai' ? 'robot' : 'user';
+            const htmlText = formatText(text);
+            div.innerHTML = `
+                <div class="msg-avatar ${who}"><i class="fas fa-${icon}"></i></div>
+                <div class="bubble">${htmlText}</div>`;
+            area.appendChild(div);
+            area.scrollTop = area.scrollHeight;
+        }
+
+        function formatText(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n•/g, '<br>•')
+                .replace(/\n-/g, '<br>-')
+                .replace(/^/, '<p>').replace(/$/, '</p>');
+        }
+
+        let typingCounter = 0;
+        function addTyping() {
+            const id = 'typing-' + (++typingCounter);
+            const area = document.getElementById('messages-area');
+            const div = document.createElement('div');
+            div.className = 'message ai-message';
+            div.id = id;
+            div.innerHTML = `
+                <div class="msg-avatar ai"><i class="fas fa-robot"></i></div>
+                <div class="bubble"><div class="typing-indicator"><span></span><span></span><span></span></div></div>`;
+            area.appendChild(div);
+            area.scrollTop = area.scrollHeight;
+            return id;
+        }
+        function removeTyping(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizning Loyihalarimiz | LUXON</title>
+    
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- AOS (Animate on Scroll) Library CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <!-- Asosiy CSS fayli -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="inner-page">
+    <!-- Aurora Background Effect -->
+    <div class="aurora-background">
+        <div class="aurora-dot"></div>
+        <div class="aurora-dot"></div>
+        <div class="aurora-dot"></div>
+    </div>
+
+    <!-- Header (index.html'dan ko'chirilgan) -->
+<header id="main-header">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/logo2.png" alt="LUXON Logotipi">
+                <span>LUXON</span>
+            </a>
+            
+            <!-- HEADERDA NAVIGATSIYA VA TUGMA UCHUN UMUMIY BLOK -->
+            <div class="header-actions">
+                <nav class="gooey-nav">
+                    <div class="gooey-bg"></div>
+                    <ul>
+                        <li><a href="index.html#benefits">Afzalliklar</a></li>
+                        <li><a href="index.html#calculator">Kalkulyator</a></li>
+                        <li><a href="portfolio.html">Loyihalar</a></li>
+                        <li><a href="shop.html">Mahsulotlar</a></li>
+                        <li><a href="builder.html">Konstruktor</a></li>
+                        <li><a href="contact.html">Bog'lanish</a></li>
+                    </ul>
+                </nav>
+
+                <!-- IKKI REJIMLI TUGMA (LIGHT/DARK) -->
+                <button id="theme-toggle" class="theme-toggle-btn" title="Rejimni o'zgartirish">
+                    <i class="fas fa-moon icon-moon"></i>
+                    <i class="fas fa-sun icon-sun"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <!-- Loyihalar Sahifasi -->
+        <section id="projects-page" class="section-padding">
+            <div class="container">
+                <div class="page-header" data-aos="fade-up">
+                    <h1 class="section-title">Amalga Oshirilgan Loyihalar</h1>
+                    <p class="section-subtitle">Bizning tajribamiz va natijalarimiz bilan tanishing. Loyihalarni tur va quvvat bo'yicha saralang.</p>
+                </div>
+
+                <!-- Filtr Tugmalari -->
+                <div class="filter-controls" data-aos="fade-up" data-aos-delay="100">
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">Barchasi</button>
+                        <button class="filter-btn" data-filter="xonadon">Xonadon</button>
+                        <button class="filter-btn" data-filter="biznes">Biznes</button>
+                        <button class="filter-btn" data-filter="ferma">Ferma</button>
+                    </div>
+                </div>
+
+                <!-- Loyihalar Ro'yxati -->
+                <div class="portfolio-grid-full">
+                    <!-- Loyiha 1 -->
+                    <div class="portfolio-item-full" data-category="xonadon" data-aos="zoom-in">
+                        <img src="images/project-1.jpg" alt="Xonadon loyihasi">
+                        <div class="portfolio-overlay">
+                            <h3>Xususiy Xonadon</h3>
+                            <p>10 kVt, LONGi Solar</p>
+                        </div>
+                    </div>
+                    <!-- Loyiha 2 -->
+                    <div class="portfolio-item-full" data-category="biznes" data-aos="zoom-in">
+                        <img src="images/project-2.jpg" alt="Biznes loyihasi">
+                        <div class="portfolio-overlay">
+                            <h3>Ishlab Chiqarish Korxonasi</h3>
+                            <p>100 kVt, Jinko Solar</p>
+                        </div>
+                    </div>
+                    <!-- Loyiha 3 -->
+                    <div class="portfolio-item-full" data-category="ferma" data-aos="zoom-in">
+                        <img src="images/project-3.jpg" alt="Ferma loyihasi">
+                        <div class="portfolio-overlay">
+                            <h3>Fermer Xo'jaligi</h3>
+                            <p>50 kVt, Trina Solar</p>
+                        </div>
+                    </div>
+                    <!-- Loyiha 4 -->
+                    <div class="portfolio-item-full" data-category="biznes" data-aos="zoom-in">
+                        <img src="images/project-1.jpg" alt="Mehmonxona loyihasi">
+                        <div class="portfolio-overlay">
+                            <h3>Mehmonxona</h3>
+                            <p>75 kVt, Trina Solar</p>
+                        </div>
+                    </div>
+                    <!-- Loyiha 5 -->
+                    <div class="portfolio-item-full" data-category="xonadon" data-aos="zoom-in">
+                        <img src="images/project-1.jpg" alt="Kottej loyihasi">
+                        <div class="portfolio-overlay">
+                            <h3>Kottejlar Shaharchasi</h3>
+                            <p>15 kVt, LONGi Solar</p>
+                        </div>
+                    </div>
+                    <!-- Loyiha 6 -->
+                    <div class="portfolio-item-full" data-category="ferma" data-aos="zoom-in">
+                        <img src="images/project-1.jpg" alt="Issiqxona loyihasi">
+                        <div class="portfolio-overlay">
+                            <h3>Issiqxona Kompleksi</h3>
+                            <p>150 kVt, Jinko Solar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (index.html'dan ko'chirilgan) -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">LUXON</div>
+                <p>© 2024 LUXON. Barcha huquqlar himoyalangan.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS (Animate on Scroll) Library JS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <!-- Asosiy JS fayl -->
+    <script src="js/script.js"></script>
+</body>
+</html>
